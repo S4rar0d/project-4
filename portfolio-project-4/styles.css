@@ -1,0 +1,467 @@
+*  {
+  margin: 0;
+  padding: 0;
+}
+
+html  {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  display: block;
+}
+
+:root  {
+  --main-pink: radial-gradient(circle at 50% 0%, #fbc6d8 0%, #fdafcb 100%);
+  --main-bg: #fdbfd6;
+  --altern-bg: #fdbfd6 url(./bg.jpg) center center/cover no-repeat;
+  --first-gradient: radial-gradient(circle at 50% 50%, #fdbfd6 0%, #fdd3e2 100%);
+  --dark-tone: #000;
+  --main-font: 'Emilys Candy', serif;
+  --secondary-font: Courier, monospace;
+}
+
+body  {
+  font-family: var(--main-font);
+  background-color: var(--main-bg);
+  background-image: var(--first-gradient);
+}
+
+header  {
+  background: var(--altern-bg);
+  position: fixed;
+  min-height: 40px;
+  padding: 0px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+  border-bottom: 2px dashed var(--dark-tone);
+  text-transform: lowercase;
+}
+
+.logo  {
+  width: 60vw;
+}
+
+.logo>img  {
+  width: 100%;
+  height: 100%;
+  max-width: 200px;
+}
+
+nav  {
+  font-weight: 500;
+}
+
+nav>ul  {
+  width: 40vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+li  {
+  list-style: none;
+}
+
+a  {
+  font-size: 1.5em;
+  color: var(--dark-tone);
+  text-decoration: none;
+}
+
+.menu a  {
+  position: relative;
+}
+
+.menu a svg  {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  z-index: -1;
+}
+
+.menu a svg path  {
+  fill: transparent;
+  stroke-width: 5px;
+  stroke: currentColor;
+  stroke-dasharray: 1210.709716796875;
+  stroke-dashoffset: -1210.709716796875;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.29, 0.68, 0.74, 1.02);
+}
+
+.menu a:hover svg path  {
+  stroke-dashoffset: 0;
+}
+
+#page-wrapper  {
+  position: relative;
+  padding-top: 200px;
+}
+
+.container  {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+h2  {
+  display: block;
+  font-size: 1.5em;
+  margin-block-start: 0.83em;
+  margin-block-end: 0.83em;
+  font-weight: bold;
+  text-align: center;
+  z-index: 10;
+}
+
+.border  {
+  height: 6px;
+  background-image: url(border.png);
+  background-size: auto 100%;
+}
+
+#merch  {
+  width: 100%;
+  height: auto;
+  /* Cambiado de 50vh para que se adapte al contenido */ margin-bottom: 60px;
+}
+
+.merch-title  {
+  font-size: 2.3em;
+  margin-bottom: 20px;
+  text-align: center;
+  background: var(--altern-bg);
+  color: var(--dark-tone);
+  margin-bottom: 2em;
+  text-transform: lowercase;
+  letter-spacing: 4px;
+  font-weight: 200;
+  border: 2px dashed var(--dark-tone);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.album-list  {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  margin-bottom: 70px;
+}
+
+/* Estilo para las tarjetas */ .album-card  {
+  position: relative;
+  /* Necesario para el posicionamiento del título */ display: block;
+  /* Cambiado de flex para que la imagen ocupe todo */ width: 100%;
+  height: 200px;
+  /* Altura fija para las tarjetas */ overflow: hidden;
+  /* Oculta el exceso de la imagen */ border-radius: 14px;
+  /* Bordes redondeados */ text-decoration: none;
+  /* Elimina el subrayado del enlace */ color: inherit;
+  /* Hereda el color del texto */ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  /* Sombra sutil */ transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* Transición suave */ }
+
+/* Efecto al pasar el mouse sobre la tarjeta */ .album-card:hover  {
+  transform: scale(1.02);
+  /* Aumenta ligeramente el tamaño */ box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+/* Sombra más pronunciada */ }
+
+/* Estilo para la imagen */ .album-img  {
+  width: 100%;
+  height: 100%;
+  object-position: center center;
+  object-fit: cover;
+  /* La imagen cubre todo el espacio */ transition: transform 0.5s ease, opacity 0.3s ease;
+  /* Transición para la imagen */ filter: brightness(0.9);
+/* Oscurece ligeramente la imagen por defecto */ }
+
+/* Efecto al pasar el mouse sobre la imagen */ .album-card:hover .album-img  {
+  transform: scale(1.1);
+  /* Aumenta el tamaño de la imagen */ opacity: 0.8;
+/* Hace la imagen un poco opaca */ }
+
+/* Estilo para la información del álbum (oculta por defecto) */ .album-info  {
+  position: absolute;
+  /* Posiciona el título sobre la imagen */ bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.9);
+  /* Fondo semitransparente */ padding: 15px;
+  text-align: center;
+  opacity: 0;
+  /* Oculta el título inicialmente */ transition: opacity 0.3s ease;
+/* Transición para el título */ }
+
+/* Efecto al pasar el mouse: muestra el título */ .album-card:hover .album-info  {
+  opacity: 1;
+/* Muestra el título */ }
+
+/* Estilo del título del álbum */ .album-info h3  {
+  font-size: 1.2em;
+  font-family: var(--secondary-font);
+  margin: 0;
+  color: var(--dark-tone);
+}
+
+#video  {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  background: var(--altern-bg);
+}
+
+.video-iframe  {
+  width: 100%;
+  max-width: 600px;
+  height: 337px;
+  /* Proporción 16:9 para 600px de ancho */ border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.pre-music  {
+  margin-top: 80px;
+}
+
+.pre-music>h2  {
+  text-align: center;
+  font-size: 2.3em;
+  border: 2px dashed var(--dark-tone);
+  text-transform: lowercase;
+  letter-spacing: 4px;
+  font-weight: 200;
+  background: var(--altern-bg);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.pre-music>p  {
+  font-family: var(--secondary-font);
+  font-size: 1.2em;
+  margin-top: 50px;
+}
+
+.latest-release  {
+  display: block;
+  margin: 70px 0 50px 0;
+}
+
+.latest-img  {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.latest-img:hover  {
+  animation: wobble-animation 0.6s ease;
+}
+
+@keyframes wobble-animation  {
+  0%, 100%  {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  25%  {
+    transform: translateX(-10px) rotate(-5deg);
+  }
+
+  50%  {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  75%  {
+    transform: translateX(10px) rotate(5deg);
+  }
+
+}
+
+#music  {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  height: 100%;
+}
+
+.product  {
+  border: 1px solid var(--dark-tone);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin: 10px;
+  width: calc(100% / 3);
+  /* Fondo blanco para que no transparentes el degradado de la página */ background: var(--altern-bg);
+  /* Opacidad completa por defecto */ opacity: 1;
+  /* Transición limpia y correcta */ transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.product:hover  {
+  /* En lugar de volverse transparente, se eleva suavemente y proyecta sombra */ transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.product-img  {
+  width: 100%;
+  height: 350px;
+  /* O la altura que prefieras */ object-fit: cover;
+  /* Evita que se deforme */ border-bottom: 1px dashed var(--dark-tone);
+/* Opcional: línea divisoria con la info */ }
+
+.product>h3:first-of-type  {
+  margin-top: 15px;
+}
+
+.product>h3  {
+  font-family: var(--secondary-font);
+  margin: 5px;
+}
+
+.product>ol  {
+  font-family: var(--secondary-font);
+}
+
+.product>button  {
+  margin: 15px 0;
+  font-weight: 400;
+}
+
+/* Para fijar los botones abajo del todo alineados: */ .product .btn  {
+  margin-top: auto;
+/* Empuja el botón al fondo de la tarjeta */ }
+
+.btn  {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  border-radius: 2px;
+  background: #fff;
+  border: 1px dashed var(--dark-tone);
+  border-radius: 36px;
+  cursor: pointer;
+  transition: 0.2s ease-out;
+  font-family: var(--main-font);
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover  {
+  color: #fff;
+  background: var(--dark-tone);
+  border: 1px dashed #fff;
+}
+
+.product>ol  {
+  margin: 15px 0;
+}
+
+.form-page  {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 200px;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+
+.form-page>h2  {
+  margin-bottom: 20px;
+  word-wrap: break-word;
+  letter-spacing: 4px;
+  font-weight: 400;
+}
+
+.form-page input[type='email']  {
+  max-width: 200px;
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 10px;
+  background: var(--main-pink);
+  font-family: var(--secondary-font);
+  color: var(--dark-tone);
+  border: 1px dashed;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-page input[type='email']::placeholder  {
+  color: #fff;
+}
+
+.form-page input[type='email']:focus  {
+  border-color: var(--main-pink);
+  box-shadow: 0 0 0 3px rgba(253, 175, 203, 0.35);
+}
+
+.btn-1  {
+  background-color:#ffffff;
+  border-radius:6px;
+  border:1px solid var(--dark-tone);
+  display:inline-block;
+  cursor:pointer;
+  color: var(--dark-tone);
+  font-family: var(--secondary-font);
+  font-size:15px;
+  padding:6px 24px;
+  text-decoration:none;
+  margin-top: 5px;
+}
+
+.btn-1:hover  {
+  background-color: var(--dark-tone);
+  color: #fff;
+}
+
+footer  {
+  margin-top: 30px;
+  padding: 20px;
+  background: var(--altern-bg);
+  font-family: var(--secondary-font);
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+footer>ul  {
+  display: flex;
+  justify-content: flex-end;
+}
+
+footer>ul>li  {
+  padding: 0 10px;
+}
+
+@media (max-width: 768px)  {
+  header  {
+    flex-direction: column;
+    padding: 10px;
+    padding-right: 100%;
+  }
+
+  nav>ul  {
+    width: 100%;
+    margin-top: 10px;
+    padding-right: 20px;
+  }
+
+  #music  {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product  {
+    width: 90%;
+    margin-bottom: 20px;
+  }
+
+}
